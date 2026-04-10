@@ -2,19 +2,23 @@
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class HelloApp{
-    public static void main(String[] args) {
 
-        String name = "world";
-        StringBuilder nameBuilder = new StringBuilder();
-        for (int i = 0; i < args.length; i++) {
-            nameBuilder.append(args[i]);
+        public class HelloApp {
+            public static void main(String[] args) {
+                String name = "World";
 
-            if (i < args.length - 1) {
-                nameBuilder.append(", ");
-            }
-           name =  nameBuilder.toString();
-        }
+                StringBuilder nameBuilder = new StringBuilder();
+                boolean first = true;
+                for (String arg : args) {
+                    if(!first){
+                        nameBuilder.append(", ");
+                    }
+                    nameBuilder.append(arg);
+                    first = false;
+                    name = nameBuilder.toString();
+                }
+
                 System.out.println("Hello, " + name + "!");
             }
         }
+
